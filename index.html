@@ -200,6 +200,8 @@ section[data-theme="dark"] .lede{color:var(--dk-muted)}
 .ticker.dark-t{border-color:var(--dk-line)}
 .ticker.dark-t .ticker-inner span{color:var(--dk-muted)}
 .ticker.dark-t .ticker-inner em{color:var(--dk-accent)}
+.ticker-label{text-align:center;font-size:13px;font-weight:700;color:var(--ink);margin:0 auto 16px;padding:0 20px}
+.ticker-label::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--success);margin-right:9px;vertical-align:middle;position:relative;top:-1px}
 
 /* ==================== CADRES ÉCRANS ==================== */
 .shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;
@@ -307,6 +309,7 @@ section[data-theme="dark"] .caption{color:var(--dk-muted)}
 .own b{display:block;font-size:15.5px;font-weight:800;color:#fff;margin-bottom:3px}
 .own p{font-size:14px;color:var(--dk-muted);line-height:1.55}
 .why{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.safe{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .demo-shot{display:block;position:relative;transition:transform .3s var(--ease)}
 .demo-shot:hover{transform:translateY(-4px)}
 .demo-shot img{display:block;width:100%}
@@ -552,6 +555,36 @@ a.name:hover{color:var(--blue);text-decoration:underline}
 .btn.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;
   backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .btn.glass:hover{background:rgba(255,255,255,.14)}
+/* rappel téléphonique */
+.callback{max-width:660px;margin:48px auto 0;text-align:left;background:var(--dk-card);
+  border:1px solid var(--dk-line);border-radius:var(--radius);padding:30px}
+.cb-head b{display:block;font-size:20px;font-weight:800;letter-spacing:-.015em;color:#fff}
+.cb-head p{font-size:14.5px;color:var(--dk-muted);line-height:1.55;margin-top:4px}
+.cb-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.cb-field span,.cb-slots legend{display:block;font-size:13.5px;font-weight:700;color:#C7D2EE;margin-bottom:8px}
+.cb-field input{width:100%;font:inherit;font-size:16px;color:#fff;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px 14px}
+.cb-field input::placeholder{color:#8593B8}
+.cb-field input:focus{outline:2px solid var(--dk-accent);outline-offset:1px;border-color:transparent}
+.cb-field input[aria-invalid="true"]{border-color:#FF9C8A}
+.cb-err{font-size:13.5px;color:#FFB4A6;margin-top:10px}
+.cb-slots{border:0;margin-top:20px;min-width:0}
+.cb-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cb-chips label{position:relative;cursor:pointer}
+.cb-chips input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.cb-chips span{display:inline-block;font-size:14px;font-weight:600;color:#C7D2EE;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px 15px}
+.cb-chips label:hover span{border-color:rgba(124,155,255,.55)}
+.cb-chips input:checked + span{background:var(--dk-tint);border-color:var(--dk-accent);color:#fff}
+.cb-chips input:focus-visible + span{outline:2px solid var(--dk-accent);outline-offset:2px}
+.cb-foot{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:24px}
+.cb-hint{font-size:13.5px;color:var(--dk-muted);line-height:1.5;max-width:300px}
+.cb-ok{margin-top:18px;font-size:14.5px;line-height:1.55;color:#C9F7DD;background:rgba(158,240,195,.07);
+  border:1px solid rgba(158,240,195,.26);border-radius:12px;padding:14px 16px}
+.cb-ok a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.cb-link{display:inline-block;margin-top:14px;font-size:13.5px;font-weight:600;color:#B9C9FF;text-decoration:underline;text-underline-offset:3px}
+.cb-link:hover{color:#fff}
+.hero-proof a{color:var(--blue-dark);text-decoration:underline;text-underline-offset:3px}
 footer{position:relative;color:var(--dk-ink)}
 .js footer{background:transparent}
 .no-js footer{background:var(--dk-bg)}
@@ -574,7 +607,7 @@ footer .brand-name{color:#fff}
 /* ==================== RESPONSIVE ==================== */
 @media (max-width:1020px){
   .steps-of{grid-template-columns:repeat(2,1fr)}
-  .why{grid-template-columns:repeat(2,1fr)}
+  .why,.safe{grid-template-columns:repeat(2,1fr)}
   .quotes{grid-template-columns:1fr}
   .steps4{grid-template-columns:repeat(2,1fr);row-gap:36px}
   .svc{grid-template-columns:54px 1fr}
@@ -605,7 +638,7 @@ footer .brand-name{color:#fff}
   body.menu-open .burger span:last-child{transform:translateY(-7px) rotate(-45deg)}
 }
 @media (max-width:640px){
-  .steps-of,.why,.ex-grid{grid-template-columns:1fr}
+  .steps-of,.why,.safe,.ex-grid{grid-template-columns:1fr}
   .tool-row{grid-template-columns:1fr auto}
   .tool-row .amt{display:none}
   .demo-play{font-size:13px;padding:10px 18px}
@@ -620,6 +653,9 @@ footer .brand-name{color:#fff}
   .myday-phones .iph:nth-child(2){margin-top:0}
   .hero-ctas .btn{width:100%;justify-content:center}
   .ag-ctas .btn,.cta-btns .btn{width:100%;justify-content:center}
+  .callback{padding:22px 18px;margin-top:36px}
+  .cb-fields{grid-template-columns:1fr}
+  .cb-foot .btn{width:100%;justify-content:center}
   .phones-duo{gap:14px}
   .foot-grid{grid-template-columns:1fr}
 }
@@ -691,6 +727,7 @@ footer .brand-name{color:#fff}
         <span><i></i>Diagnostic offert, 45 min en visio</span>
         <span><i></i>Basé en France</span>
         <span><i></i>Réponse sous 24 h</span>
+        <span><i></i><a href="#rappel">Ou être rappelé</a></span>
       </div>
     </div>
     <div class="hv" data-anim="scale" data-anim-delay="250">
@@ -722,14 +759,15 @@ footer .brand-name{color:#fff}
   </div>
 </section>
 
-<!-- ==================== MARQUEE 1 ==================== -->
+<!-- ==================== MARQUEE 1 (outils des clients, connecteurs Claude vérifiés le 2026-12-01) ==================== -->
 <div class="ticker" data-theme="light">
+  <p class="ticker-label">Claude se branche sur les outils que vous utilisez déjà</p>
   <div class="ticker-track">
-    <div class="ticker-inner" data-ticker="34">
+    <div class="ticker-inner" data-ticker="40">
       <!-- 3 copies pour une boucle parfaite -->
-      <span>Agents IA <em>·</em></span><span>Claude <em>·</em></span><span>Next.js <em>·</em></span><span>React <em>·</em></span><span>PostgreSQL <em>·</em></span><span>Stripe <em>·</em></span><span>PWA iOS &amp; Android <em>·</em></span><span>Supabase <em>·</em></span><span>Pine Script <em>·</em></span><span>Webhooks <em>·</em></span><span>RAG <em>·</em></span><span>GSAP <em>·</em></span>
-      <span>Agents IA <em>·</em></span><span>Claude <em>·</em></span><span>Next.js <em>·</em></span><span>React <em>·</em></span><span>PostgreSQL <em>·</em></span><span>Stripe <em>·</em></span><span>PWA iOS &amp; Android <em>·</em></span><span>Supabase <em>·</em></span><span>Pine Script <em>·</em></span><span>Webhooks <em>·</em></span><span>RAG <em>·</em></span><span>GSAP <em>·</em></span>
-      <span>Agents IA <em>·</em></span><span>Claude <em>·</em></span><span>Next.js <em>·</em></span><span>React <em>·</em></span><span>PostgreSQL <em>·</em></span><span>Stripe <em>·</em></span><span>PWA iOS &amp; Android <em>·</em></span><span>Supabase <em>·</em></span><span>Pine Script <em>·</em></span><span>Webhooks <em>·</em></span><span>RAG <em>·</em></span><span>GSAP <em>·</em></span>
+      <span>Gmail <em>·</em></span><span>Outlook <em>·</em></span><span>Google Agenda <em>·</em></span><span>Google Drive <em>·</em></span><span>Pennylane <em>·</em></span><span>Qonto <em>·</em></span><span>Excel <em>·</em></span><span>Word <em>·</em></span><span>Teams <em>·</em></span><span>SharePoint <em>·</em></span><span>Notion <em>·</em></span><span>HubSpot <em>·</em></span><span>Canva <em>·</em></span><span>Shopify <em>·</em></span><span>Stripe <em>·</em></span><span>Slack <em>·</em></span>
+      <span aria-hidden="true">Gmail <em>·</em></span><span aria-hidden="true">Outlook <em>·</em></span><span aria-hidden="true">Google Agenda <em>·</em></span><span aria-hidden="true">Google Drive <em>·</em></span><span aria-hidden="true">Pennylane <em>·</em></span><span aria-hidden="true">Qonto <em>·</em></span><span aria-hidden="true">Excel <em>·</em></span><span aria-hidden="true">Word <em>·</em></span><span aria-hidden="true">Teams <em>·</em></span><span aria-hidden="true">SharePoint <em>·</em></span><span aria-hidden="true">Notion <em>·</em></span><span aria-hidden="true">HubSpot <em>·</em></span><span aria-hidden="true">Canva <em>·</em></span><span aria-hidden="true">Shopify <em>·</em></span><span aria-hidden="true">Stripe <em>·</em></span><span aria-hidden="true">Slack <em>·</em></span>
+      <span aria-hidden="true">Gmail <em>·</em></span><span aria-hidden="true">Outlook <em>·</em></span><span aria-hidden="true">Google Agenda <em>·</em></span><span aria-hidden="true">Google Drive <em>·</em></span><span aria-hidden="true">Pennylane <em>·</em></span><span aria-hidden="true">Qonto <em>·</em></span><span aria-hidden="true">Excel <em>·</em></span><span aria-hidden="true">Word <em>·</em></span><span aria-hidden="true">Teams <em>·</em></span><span aria-hidden="true">SharePoint <em>·</em></span><span aria-hidden="true">Notion <em>·</em></span><span aria-hidden="true">HubSpot <em>·</em></span><span aria-hidden="true">Canva <em>·</em></span><span aria-hidden="true">Shopify <em>·</em></span><span aria-hidden="true">Stripe <em>·</em></span><span aria-hidden="true">Slack <em>·</em></span>
     </div>
   </div>
 </div>
@@ -818,6 +856,7 @@ footer .brand-name{color:#fff}
           <li>Le premier outil à construire, même si vous ne donnez pas suite</li>
         </ul>
         <a class="btn primary" href="mailto:yoann@aevio-one.com?subject=Diagnostic%20gratuit%20%3A%20outils%20IA">Réserver <span class="arr">→</span></a>
+        <a class="cb-link" href="#rappel">Plutôt par téléphone ? Être rappelé</a>
       </div>
       <div class="offer star">
         <span class="avail">Le cœur de l'offre</span>
@@ -848,6 +887,15 @@ footer .brand-name{color:#fff}
     <div class="own" data-anim>
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M17 6l3 3"/></svg></span>
       <div><b>Votre abonnement Claude vous appartient</b><p>Il est souscrit et payé directement par votre entreprise auprès d'Anthropic. Vous en gardez la maîtrise, et il vous reste acquis si vous arrêtez le suivi.</p></div>
+    </div>
+
+    <h3 class="ag-sub" id="donnees" data-split>Vos données, <span class="accent">votre contrôle.</span></h3>
+    <p class="ag-intro" data-anim>L'IA prépare le travail, votre équipe garde la main : sur ce qui part, sur qui accède à quoi et sur ce que vous partagez.</p>
+    <div class="safe" data-stagger>
+      <div class="pillar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></span><b>Rien ne part sans vous</b><p>Nous réglons vos outils pour que Claude prépare des brouillons : mails, devis, relances. Une personne de votre équipe relit et valide avant tout envoi.</p></div>
+      <div class="pillar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><b>Pas d'entraînement sur vos données</b><p>Avec Claude Team, l'offre entreprise d'Anthropic, vos conversations et vos documents ne servent pas à entraîner les modèles.</p></div>
+      <div class="pillar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/><path d="M17 11l1.6 1.6L22 9.2"/></svg></span><b>Chacun ses accès</b><p>Le compte est au nom de votre entreprise. Vous décidez qui l'utilise et quels outils y sont branchés, et vous retirez un accès quand quelqu'un part.</p></div>
+      <div class="pillar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><b>Des règles claires dès le départ</b><p>À la mise en place, on fixe ensemble ce qu'on confie à Claude et ce qui reste en dehors, comme les coordonnées bancaires ou les documents sensibles.</p></div>
     </div>
 
     <h3 class="ag-sub" data-split>Pourquoi <span class="accent">Aevio One.</span></h3>
@@ -1228,7 +1276,7 @@ footer .brand-name{color:#fff}
       </details>
       <details name="faq">
         <summary>Et nos données ?<span class="chev">+</span></summary>
-        <div class="faq-a">Elles restent <b>dans votre compte Claude</b>. Nous vous aidons à fixer les bonnes règles : quels documents partager, qui accède à quoi.</div>
+        <div class="faq-a">Elles restent <b>dans le compte Claude de votre entreprise</b>. Avec Claude Team, l'offre entreprise d'Anthropic, elles <b>ne servent pas à entraîner les modèles</b>. Nous vous aidons à fixer les bonnes règles : quels documents partager, qui accède à quoi. Et vos outils sont réglés pour que <b>rien ne parte sans validation</b>.</div>
       </details>
       <details name="faq">
         <summary>Et après la mise en ligne ?<span class="chev">+</span></summary>
@@ -1260,6 +1308,34 @@ footer .brand-name{color:#fff}
       <a class="btn primary" href="mailto:yoann@aevio-one.com?subject=Projet%20%E2%80%94%20Aevio%20One">yoann@aevio-one.com <span class="arr">→</span></a>
       <a class="btn glass" href="tel:+33642692872">06 42 69 28 72</a>
     </div>
+
+    <!-- Rappel téléphonique : pas de serveur, la demande s'ouvre prête à envoyer (SMS sur téléphone, mail sur ordinateur) -->
+    <form class="callback" id="rappel" data-anim data-anim-delay="400" novalidate>
+      <div class="cb-head">
+        <b>Plutôt être rappelé ?</b>
+        <p>Laissez votre numéro et le moment qui vous arrange. Nous vous rappelons pour parler de votre besoin, sans engagement.</p>
+      </div>
+      <div class="cb-fields">
+        <label class="cb-field"><span>Votre nom</span><input type="text" name="nom" autocomplete="name" placeholder="Prénom et nom"></label>
+        <label class="cb-field"><span>Votre téléphone</span><input type="tel" name="tel" autocomplete="tel" inputmode="tel" required placeholder="06 12 34 56 78" aria-describedby="cb-err"></label>
+      </div>
+      <p class="cb-err" id="cb-err" hidden>Indiquez un numéro de téléphone valide pour qu'on puisse vous rappeler.</p>
+      <fieldset class="cb-slots">
+        <legend>Quand vous rappeler ?</legend>
+        <div class="cb-chips">
+          <label><input type="radio" name="creneau" value="Dès que possible" checked><span>Dès que possible</span></label>
+          <label><input type="radio" name="creneau" value="Le matin"><span>Le matin</span></label>
+          <label><input type="radio" name="creneau" value="Entre midi et deux"><span>Entre midi et deux</span></label>
+          <label><input type="radio" name="creneau" value="L'après-midi"><span>L'après-midi</span></label>
+          <label><input type="radio" name="creneau" value="En fin de journée"><span>En fin de journée</span></label>
+        </div>
+      </fieldset>
+      <div class="cb-foot">
+        <button class="btn primary" type="submit">Être rappelé <span class="arr">→</span></button>
+        <p class="cb-hint">Votre demande s'ouvre prête à envoyer : par SMS sur téléphone, par mail sur ordinateur.</p>
+      </div>
+      <p class="cb-ok" role="status" hidden>C'est prêt : il ne reste qu'à appuyer sur Envoyer dans votre messagerie. Nous vous rappelons sur le créneau choisi. Rien ne s'est ouvert ? Appelez le <a href="tel:+33642692872">06 42 69 28 72</a>.</p>
+    </form>
   </div>
 </section>
 
@@ -1515,6 +1591,44 @@ footer .brand-name{color:#fff}
   ScrollTrigger.create({
     trigger:'#contact', start:'top 85%', end:'max',
     onToggle: function(self){ nearContact = self.isActive; fctaRefresh(); }
+  });
+})();
+</script>
+<script>
+/* ---------- Rappel téléphonique : la demande s'ouvre prête à envoyer (SMS sur téléphone, mail sinon) ---------- */
+(function(){
+  var form = document.getElementById('rappel');
+  if (!form) return;
+  var tel = form.elements.tel, err = form.querySelector('.cb-err'), ok = form.querySelector('.cb-ok');
+  var NUM = '+33642692872', MAIL = 'yoann@aevio-one.com';
+  var canAnimate = typeof gsap !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function reveal(el){
+    el.hidden = false;
+    if (canAnimate) gsap.fromTo(el, {opacity:0, y:10}, {opacity:1, y:0, duration:.45, ease:'power2.out'});
+  }
+  tel.addEventListener('input', function(){
+    if (!err.hidden && tel.value.replace(/\D/g,'').length >= 9){ err.hidden = true; tel.removeAttribute('aria-invalid'); }
+  });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var digits = tel.value.replace(/\D/g,'');
+    if (digits.length < 9 || digits.length > 15){
+      tel.setAttribute('aria-invalid','true'); reveal(err); tel.focus(); return;
+    }
+    var nom = form.elements.nom.value.trim();
+    var slot = (form.querySelector('input[name="creneau"]:checked') || {}).value || 'Dès que possible';
+    var body = 'Bonjour, je souhaite être rappelé au sujet des outils IA d\'Aevio One.\n'
+      + (nom ? 'Nom : ' + nom + '\n' : '')
+      + 'Téléphone : ' + tel.value.trim() + '\n'
+      + 'Créneau : ' + slot;
+    var ua = navigator.userAgent;
+    var phone = /Android|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var url = phone
+      ? 'sms:' + NUM + (ios ? '&' : '?') + 'body=' + encodeURIComponent(body)
+      : 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Demande de rappel') + '&body=' + encodeURIComponent(body);
+    window.location.href = url;
+    reveal(ok);
   });
 })();
 </script>
